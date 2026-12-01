@@ -44,6 +44,7 @@ describe("temporary audit exception configuration", () => {
 
   it("tracks current high/critical advisories for direct Amplify exceptions", () => {
     const expectedAdvisories = {
+      "@aws-amplify/backend": ["1241230", "1242879", "1243066"],
       "@aws-amplify/backend-auth": ["1243066"],
       "@aws-amplify/backend-cli": ["1241230", "1242879", "1243066"],
       "@aws-amplify/backend-data": ["1241230", "1242879", "1243066"],
@@ -180,9 +181,13 @@ describe("temporary audit exception configuration", () => {
     expect(
       getUnexceptedVulnerabilities(vulnerabilities, config.exceptions, "high", "2026-11-14")
         .map(([name]) => name)
-    ).toEqual(["@aws-amplify/backend", "other-high-package"]);
+    ).toEqual(["other-high-package"]);
     expect(
       getUnexceptedVulnerabilities(vulnerabilities, config.exceptions, "high", "2026-12-01")
+        .map(([name]) => name)
+    ).toEqual(["other-high-package"]);
+    expect(
+      getUnexceptedVulnerabilities(vulnerabilities, config.exceptions, "high", "2027-02-16")
         .map(([name]) => name)
     ).toEqual(["@aws-amplify/backend", "other-high-package"]);
     expect(
@@ -193,6 +198,6 @@ describe("temporary audit exception configuration", () => {
         "2026-11-14",
         ["@aws-amplify/backend"]
       ).map(([name]) => name)
-    ).toEqual(["@aws-amplify/backend"]);
+    ).toEqual([]);
   });
 });
