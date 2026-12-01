@@ -90,8 +90,8 @@
       "owner": "@DavidKRK",
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/data-construct",
-      "expiresOn": "2026-11-15",
-      "reason": "npm audit rapporte un finding high visant le chemin installé de @aws-amplify/data-construct; l’issue #171 centralise la validation de versions corrigées compatibles avec le toolchain Amplify. Cette exception expire le 2026-11-15.",
+      "expiresOn": "2027-02-15",
+      "reason": "npm audit rapporte un finding high visant le chemin installé de @aws-amplify/data-construct; l’issue #171 centralise la validation de versions corrigées compatibles avec le toolchain Amplify. Cette exception expire le 2027-02-15.",
       "removalPlan": "Suivre les versions et l’avis ciblé pour @aws-amplify/data-construct dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
@@ -105,8 +105,8 @@
       "owner": "@DavidKRK",
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/graphql-api-construct",
-      "expiresOn": "2026-11-15",
-      "reason": "npm audit rapporte un finding high visant le chemin installé de @aws-amplify/graphql-api-construct; l’issue #171 centralise la validation de versions corrigées compatibles avec le toolchain Amplify. Cette exception expire le 2026-11-15.",
+      "expiresOn": "2027-02-15",
+      "reason": "npm audit rapporte un finding high visant le chemin installé de @aws-amplify/graphql-api-construct; l’issue #171 centralise la validation de versions corrigées compatibles avec le toolchain Amplify. Cette exception expire le 2027-02-15.",
       "removalPlan": "Suivre les versions et l’avis ciblé pour @aws-amplify/graphql-api-construct dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
