@@ -27,11 +27,12 @@ Cet état ne doit pas être confondu avec le snapshot du 2026-10-30.
   - `@aws-amplify/backend` en `1.25.1`
   - `@aws-amplify/backend-cli` en `1.10.0`
   - `@aws-amplify/backend-data` en `1.9.0`
-- En exécution CI du `security-audit-gate` sur cette branche (run 45028884060), les exceptions datées `2026-11-15` sont expirées à la date d'exécution:
+- En exécution CI du `security-audit-gate` avant l'intégration de `main` (run 45028884060), les exceptions datées `2026-11-15` étaient expirées à la date d'exécution:
   - `Exceptions actives: 0`
   - `Bloquantes: 8`
+- La réévaluation du 2026-12-01 sur `main` a prolongé les exceptions jusqu'au `2027-02-15` et retenu les avis `1241230`, `1242879`, `1243066` pour les trois packages ci-dessus. Le contrôle exige une correspondance exacte avec l'audit courant.
 
-Conclusion: ce document ne doit pas affirmer que le gate est passant aujourd'hui sur cette branche avec ces dates d'expiration.
+Conclusion: le résultat historique ne permet pas de conclure que le gate est passant après l'intégration de `main`; il dépend de l'audit courant.
 
 ## 4. Risques et suivi
 
