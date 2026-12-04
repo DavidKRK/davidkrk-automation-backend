@@ -8,16 +8,16 @@ Ce document mélangeait des constats historiques et l'état actuel du dépôt. C
 - Policy utilisée: `.github/scripts/security-audit-gate.mjs` + `getHighSeverityAdvisoryIds` de `.github/scripts/security-exception-config.mjs`.
 - Constat historique: les advisories exacts attendus pour `@aws-amplify/backend`, `@aws-amplify/backend-cli` et `@aws-amplify/backend-data` incluaient `1241677` et `1242173` en plus de `1241230`, `1242879`, `1243066`.
 
-## 2. Diff réel porté par cette PR (par rapport au commit historique)
+## 2. Modifications historiques de cette PR
 
-Sur `.github/security/audit-exceptions.json`, la modification fonctionnelle était:
+Avant l'intégration de `main`, la modification sur `.github/security/audit-exceptions.json` était:
 
 - aligner les listes d'avis de `@aws-amplify/backend`, `@aws-amplify/backend-cli` et `@aws-amplify/backend-data` sur:
   - `1241230`, `1241677`, `1242173`, `1242879`, `1243066`
 - conserver les cinq autres exceptions Amplify sur `1243066`
 - conserver l'échéance au `2026-11-15` (pas de prolongation dans cette PR)
 
-Le test `.github/scripts/security-exception-config.test.mjs` a été aligné sur ces mêmes listes.
+Le test `.github/scripts/security-exception-config.test.mjs` avait été aligné sur ces mêmes listes. Après l'intégration de `main`, les exceptions et le test correspondent à la réévaluation décrite ci-dessous : le diff actuel de la PR porte uniquement sur ce document.
 
 ## 3. État actuel de la branche (après évolutions ultérieures)
 
@@ -38,4 +38,4 @@ Conclusion: le résultat historique ne permet pas de conclure que le gate est pa
 
 - Les vulnérabilités proviennent principalement de dépendances transitives Amplify (zod, graphql-tools, handlebars).
 - Forcer des overrides majeurs (ex: zod 4.x) sans validation Amplify peut casser la chaîne de build/synthèse.
-- L'issue `#171` reste un suivi actif: la clôture doit attendre la suppression effective (ou le renouvellement explicitement approuvé) des exceptions concernées.
+- L'issue `#171` reste un suivi actif : sa clôture doit attendre des mises à niveau compatibles et la suppression effective des exceptions et des ignores Dependabot concernés. Un renouvellement approuvé ne corrige pas la vulnérabilité.
