@@ -4,9 +4,9 @@ Ce document mélangeait des constats historiques et l'état actuel du dépôt. C
 
 ## 1. Périmètre historique (snapshot 2026-10-30)
 
-- Source historique: audit `npm audit --json` exécuté le 2026-10-30 sur la branche PR #198.
+- Source historique rapportée : audit `npm audit --json` exécuté le 2026-10-30 sur la branche PR #198. Le commit `9bc977aac4e7d0e583181494c9937184c3049773` contient les listes initialement documentées, mais la révision exacte auditée et le rapport JSON ne sont pas établis ici. Ces listes ne constituent donc pas une preuve indépendante de l'audit.
 - Policy utilisée: `.github/scripts/security-audit-gate.mjs` + `getHighSeverityAdvisoryIds` de `.github/scripts/security-exception-config.mjs`.
-- Constat historique: les advisories exacts attendus pour `@aws-amplify/backend`, `@aws-amplify/backend-cli` et `@aws-amplify/backend-data` incluaient `1241677` et `1242173` en plus de `1241230`, `1242879`, `1243066`.
+- Listes historiques déclarées : les advisories attendus pour `@aws-amplify/backend`, `@aws-amplify/backend-cli` et `@aws-amplify/backend-data` incluaient `1241677` et `1242173` en plus de `1241230`, `1242879`, `1243066`.
 
 ## 2. Modifications historiques de cette PR
 
