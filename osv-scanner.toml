@@ -1,0 +1,4 @@
+[[IgnoredVulns]]
+id = "GHSA-3924-r96c-gp9w"
+reason = "minimatch 11.0.9 est bundlé dans aws-cdk-lib@2.278.0 (inBundle dans package-lock.json) : non surchargeable par npm overrides. CVSS 3.7 (faible), outil de build/dev uniquement, sans exposition runtime. Retirer cette exception dès qu'aws-cdk-lib embarque minimatch >= 11.0.10."
+ignoreUntil = 2027-03-07
