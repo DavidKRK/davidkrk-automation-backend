@@ -82,7 +82,7 @@ jobs:
 
       - name: Ouvrir la PR (revue humaine obligatoire)
         if: steps.plan.outputs.count != '0' && steps.verify.outputs.remaining == '0'
-        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         with:
           branch: bot/security-autofix-${{ matrix.severity }}
           commit-message: "fix(security): correctifs npm audit ${{ matrix.severity }}"
@@ -300,7 +300,7 @@ jobs:
       - name: Create Pull Request
         if: steps.parse.outputs.count != '' && steps.parse.outputs.count != '0'
         id: cpr
-        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         with:
           branch: ${{ steps.branch.outputs.name }}
           commit-message: "chore(deps): nightly auto-fix from analysis issue #${{ steps.issue.outputs.number }}"
