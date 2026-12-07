@@ -29,12 +29,12 @@ jobs:
         severity: [critical, high, moderate]
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version-file: ".nvmrc"
           cache: npm
@@ -82,7 +82,7 @@ jobs:
 
       - name: Ouvrir la PR (revue humaine obligatoire)
         if: steps.plan.outputs.count != '0' && steps.verify.outputs.remaining == '0'
-        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         with:
           branch: bot/security-autofix-${{ matrix.severity }}
           commit-message: "fix(security): correctifs npm audit ${{ matrix.severity }}"
@@ -110,20 +110,20 @@ jobs:
       issues: write
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version-file: ".nvmrc"
           cache: npm
 
       - name: Find latest open nightly analysis issue
         id: issue
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -300,7 +300,7 @@ jobs:
       - name: Create Pull Request
         if: steps.parse.outputs.count != '' && steps.parse.outputs.count != '0'
         id: cpr
-        uses: peter-evans/create-pull-request@c5a7806660adbe173f04e3e038b0ccdcd758773c
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         with:
           branch: ${{ steps.branch.outputs.name }}
           commit-message: "chore(deps): nightly auto-fix from analysis issue #${{ steps.issue.outputs.number }}"
@@ -321,7 +321,7 @@ jobs:
 
       - name: Comment on source issue with PR link
         if: steps.parse.outputs.count != '' && steps.parse.outputs.count != '0' && steps.cpr.outputs.pull-request-number != ''
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -344,7 +344,7 @@ jobs:
 
       - name: Commenter sans fermer l'issue quand aucune mise à jour n'est applicable
         if: steps.issue.outputs.found == 'true' && steps.parse.outputs.count == '0'
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
         with:
           script: |
             const { owner, repo } = context.repo;
