@@ -105,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MONITOR_STATUS: ${{ steps.monitor.outputs.status }}
         run: |
-          if [ "$MONITOR_STATUS" != "0" ]; then
+          if [ "$MONITOR_STATUS" != "0" ] || grep -q "nouvelle version" monitor.log; then
             {
               echo "Suivi automatique hebdomadaire (run $GITHUB_RUN_ID) : état à réexaminer."
               echo
