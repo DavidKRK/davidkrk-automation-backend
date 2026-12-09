@@ -67,7 +67,7 @@ jobs:
   weekly-upstream-monitor:
     name: "Weekly upstream monitor (temporary transitive security exceptions)"
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
       issues: write
@@ -105,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           MONITOR_STATUS: ${{ steps.monitor.outputs.status }}
         run: |
-          if [ "$MONITOR_STATUS" != "0" ] || grep -q "nouvelle version" monitor.log; then
+          if [ "$MONITOR_STATUS" != "0" ]; then
             {
               echo "Suivi automatique hebdomadaire (run $GITHUB_RUN_ID) : état à réexaminer."
               echo
