@@ -20,8 +20,6 @@
       "package": "@aws-amplify/backend-cli",
       "nodePathContains": "node_modules/@aws-amplify/backend-cli",
       "advisories": [
-        "1241230",
-        "1242879",
         "1243066"
       ],
       "severity": "high",
@@ -29,7 +27,7 @@
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/backend-cli",
       "expiresOn": "2027-02-15",
-      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/backend-cli@1.10.0 reste exposé aux advisories 1241230/1242879 (@graphql-tools/utils <=12.0.1) et 1243066 (zod@3.25.17 <4.6.6), avec fixAvailable=false. Risque accepté: devDependency CLI utilisée uniquement en build/déploiement local ou CI, jamais exposée en runtime Lambda. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
+      "reason": "Réévaluation 2026-12-09 (override @graphql-tools/utils@12.0.3 et zod@4.6.6 dans package.json, non effectif pour zod): @aws-amplify/backend-cli@1.10.1 reste exposé à l'advisory 1243066 (zod 3.25.17 <4.6.6), fixAvailable=false. Risque accepté: devDependency CLI utilisée uniquement en build/déploiement local ou CI, jamais exposée en runtime Lambda. Échéance 2027-02-15 le temps d'une mise à niveau amont compatible (#171).",
       "removalPlan": "Suivre l’avis et les releases de @aws-amplify/backend-cli dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
@@ -37,8 +35,6 @@
       "package": "@aws-amplify/backend-data",
       "nodePathContains": "node_modules/@aws-amplify/backend-data",
       "advisories": [
-        "1241230",
-        "1242879",
         "1243066"
       ],
       "severity": "high",
@@ -46,7 +42,7 @@
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/backend-data",
       "expiresOn": "2027-02-15",
-      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/backend-data@1.9.0 reste exposé aux advisories 1241230/1242879 (@graphql-tools/utils <=12.0.1) et 1243066 (zod@3.25.17 <4.6.6); npm audit ne propose qu'un downgrade majeur vers @aws-amplify/backend@0.5.1. Risque accepté: package utilisé uniquement pour la génération/synthèse CDK du schéma AppSync/DynamoDB au build, sans exposition runtime aux payloads externes. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
+      "reason": "Réévaluation 2026-12-09 (override @graphql-tools/utils@12.0.3 et zod@4.6.6 dans package.json, non effectif pour zod): @aws-amplify/backend-data@1.9.0 reste exposé à l'advisory 1243066 (zod 3.25.17 <4.6.6). Risque accepté: package utilisé uniquement pour la génération/synthèse CDK du schéma AppSync/DynamoDB au build, sans exposition runtime aux payloads externes. Échéance 2027-02-15 le temps d'une mise à niveau amont compatible (#171).",
       "removalPlan": "Suivre les versions et l’avis ciblé pour @aws-amplify/backend-data dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
@@ -114,8 +110,6 @@
       "package": "@aws-amplify/backend",
       "nodePathContains": "node_modules/@aws-amplify/backend",
       "advisories": [
-        "1241230",
-        "1242879",
         "1243066"
       ],
       "severity": "high",
@@ -123,7 +117,7 @@
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/backend",
       "expiresOn": "2027-02-15",
-      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/backend@1.25.1 est bien présent dans l'audit courant (isDirect=true) via @graphql-tools/utils <=12.0.1 (1241230, 1242879) et zod@3.25.17 <4.6.6 (1243066); npm audit ne propose qu'un downgrade majeur vers 0.5.1. Risque accepté: devDependency d'orchestration CDK utilisée uniquement au build/déploiement, sans exposition runtime. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
+      "reason": "Réévaluation 2026-12-09 (override @graphql-tools/utils@12.0.3 et zod@4.6.6 dans package.json, non effectif pour zod): @aws-amplify/backend@1.25.1 reste exposé à l'advisory 1243066 (zod 3.25.17 <4.6.6). Risque accepté: devDependency d'orchestration CDK utilisée uniquement au build/déploiement, sans exposition runtime. Échéance 2027-02-15 le temps d'une mise à niveau amont compatible (#171).",
       "removalPlan": "Suivre les avis et les releases de @aws-amplify/backend dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin et ces avis ont disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     }
   ]
