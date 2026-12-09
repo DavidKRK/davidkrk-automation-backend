@@ -68,6 +68,9 @@ jobs:
     name: "Weekly upstream monitor (temporary transitive security exceptions)"
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule'
+    permissions:
+      contents: read
+      issues: write
 
     steps:
       - name: Checkout du dépôt
@@ -88,4 +91,27 @@ jobs:
         run: npm audit --json > audit.json || true
 
       - name: Vérifier l'amont et la dérogation
-        run: node .github/scripts/security-upstream-monitor.mjs audit.json .github/security/audit-exceptions.json
+        id: monitor
+        run: |
+          set +e
+          node .github/scripts/security-upstream-monitor.mjs audit.json .github/security/audit-exceptions.json 2>&1 | tee monitor.log
+          status=${PIPESTATUS[0]}
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: "Signaler sur l'issue 171 si l'état change"
+        if: ${{ always() && steps.monitor.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONITOR_STATUS: ${{ steps.monitor.outputs.status }}
+        run: |
+          if [ "$MONITOR_STATUS" != "0" ] || grep -q "nouvelle version" monitor.log; then
+            {
+              echo "Suivi automatique hebdomadaire (run $GITHUB_RUN_ID) : état à réexaminer."
+              echo
+              echo '```'
+              tail -c 60000 monitor.log
+              echo '```'
+            } > comment.md
+            gh issue comment 171 --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          fi
