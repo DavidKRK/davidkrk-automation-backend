@@ -34,6 +34,16 @@ Cet état ne doit pas être confondu avec le snapshot du 2026-10-30.
 
 Conclusion: le résultat historique ne permet pas de conclure que le gate est passant après l'intégration de `main`; il dépend de l'audit courant.
 
+### Réévaluation du 2026-12-07 (`main` @ `fae4162`)
+
+- `npm ci` puis `npm audit --json` : 38 high, 0 critical. Gate `security-audit-gate.mjs` : 8 exceptions actives, 0 bloquant, échéance `2027-02-15`.
+- Versions installées égales aux dernières versions npm pour les 8 packages Amplify directs (`backend` 1.25.1, `backend-cli` 1.10.1, `backend-data` 1.9.0, `backend-auth` 1.10.1, `backend-function` 1.19.0, `backend-storage` 1.6.0, `data-construct` 1.17.10, `graphql-api-construct` 1.22.5).
+- Racines high/critical directes :
+  - `zod` < 4.6.6, advisory `1243066` (GHSA-mrhx-c7xc-m3w5). Correctif uniquement en 4.6.6. Les dernières versions Amplify dépendent de zod 3.x (`^3.22.2` dans `data-construct` et `graphql-api-construct`, `3.25.17` épinglé dans `backend-cli`).
+  - `@graphql-tools/utils`, advisories `1241230` (GHSA-7mx3-vvmw-hjmv, corrigé en 12.0.1) et `1242879` (GHSA-c4qx-w738-7hr3, corrigé en 12.0.2). `npm audit` renvoie `fixAvailable=false`. Les consommateurs sont en `^6`, `^7`, `^9` ou `^11`, donc le correctif est un saut majeur non validé.
+- `.github/dependabot.yml` ne contient aucun `ignore` : rien à retirer de ce côté.
+- Décision : les exceptions restent actives. Aucune mise à niveau compatible n'est disponible ; l'issue #171 reste ouverte jusqu'à retrait effectif des advisories, ou renouvellement justifié avant le `2027-02-15`.
+
 ## 4. Risques et suivi
 
 - Les vulnérabilités proviennent principalement de dépendances transitives Amplify (zod, graphql-tools, handlebars).
