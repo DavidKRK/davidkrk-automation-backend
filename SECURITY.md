@@ -2,12 +2,13 @@
 
 ## Supported Versions
 
-This repository does not publish versioned releases. Security updates are
-supported on the current `main` branch only.
+This repository publishes GitHub releases for version tags (`v*`). Security updates are
+supported on the current `main` branch and on the latest release.
 
 | Branch | Supported          |
 | ------ | ------------------ |
 | main   | :white_check_mark: |
+| latest release | :white_check_mark: |
 | other  | :x:                |
 
 ## Reporting a Vulnerability
