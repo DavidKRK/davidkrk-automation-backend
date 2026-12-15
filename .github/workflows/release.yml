@@ -7,7 +7,20 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
     steps:
-      - run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Vérifier que le tag existe
+        run: gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq .ref
+      - name: Créer la release si absente
+        run: |
+          if gh release view "$TAG" >/dev/null 2>"$RUNNER_TEMP/view.err"; then
+            echo "La release $TAG existe déjà."
+          elif grep -q "release not found" "$RUNNER_TEMP/view.err"; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes || gh release view "$TAG" >/dev/null
+          else
+            cat "$RUNNER_TEMP/view.err" >&2
+            exit 1
+          fi
