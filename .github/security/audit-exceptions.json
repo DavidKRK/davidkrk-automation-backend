@@ -29,7 +29,7 @@
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/backend-cli",
       "expiresOn": "2027-02-15",
-      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/backend-cli@1.10.0 reste exposé aux advisories 1241230/1242879 (@graphql-tools/utils <=12.0.1) et 1243066 (zod@3.25.17 <4.6.6), avec fixAvailable=false. Risque accepté: devDependency CLI utilisée uniquement en build/déploiement local ou CI, jamais exposée en runtime Lambda. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
+      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/backend-cli@1.10.1 reste exposé aux advisories 1241230/1242879 (@graphql-tools/utils <=12.0.1) et 1243066 (zod@3.25.17 <4.6.6), avec fixAvailable=false. Risque accepté: devDependency CLI utilisée uniquement en build/déploiement local ou CI, jamais exposée en runtime Lambda. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
       "removalPlan": "Suivre l’avis et les releases de @aws-amplify/backend-cli dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
@@ -91,7 +91,7 @@
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/data-construct",
       "expiresOn": "2027-02-15",
-      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/data-construct@1.17.8 reste exposé à l'advisory 1243066 (GHSA-mrhx-c7xc-m3w5 sur zod@3.25.17 <4.6.6) et npm audit ne propose qu'un downgrade majeur vers @aws-amplify/backend@0.5.1. Risque accepté: construct CDK exécuté uniquement au build/déploiement, sans traitement d'entrées utilisateur non fiables au runtime. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
+      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/data-construct@1.17.10 reste exposé à l'advisory 1243066 (GHSA-mrhx-c7xc-m3w5 sur zod@3.25.17 <4.6.6) et npm audit ne propose qu'un downgrade majeur vers @aws-amplify/backend@0.5.1. Risque accepté: construct CDK exécuté uniquement au build/déploiement, sans traitement d'entrées utilisateur non fiables au runtime. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
       "removalPlan": "Suivre les versions et l’avis ciblé pour @aws-amplify/data-construct dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
@@ -106,7 +106,7 @@
       "issue": "#171",
       "upstreamPackage": "@aws-amplify/graphql-api-construct",
       "expiresOn": "2027-02-15",
-      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/graphql-api-construct@1.22.3 reste exposé à l'advisory 1243066 (GHSA-mrhx-c7xc-m3w5 sur zod@3.25.17 <4.6.6), avec fixAvailable=false. Risque accepté: construct CDK exécuté uniquement au build/déploiement, sans traitement d'entrées utilisateur non fiables au runtime. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
+      "reason": "Réévaluation 2026-12-01 (npm audit / package-lock.json): @aws-amplify/graphql-api-construct@1.22.5 reste exposé à l'advisory 1243066 (GHSA-mrhx-c7xc-m3w5 sur zod@3.25.17 <4.6.6), avec fixAvailable=false. Risque accepté: construct CDK exécuté uniquement au build/déploiement, sans traitement d'entrées utilisateur non fiables au runtime. Échéance 2027-02-15 (~3 mois depuis 2026-11-15) le temps d'une mise à niveau amont compatible (#171).",
       "removalPlan": "Suivre les versions et l’avis ciblé pour @aws-amplify/graphql-api-construct dans l’issue #171. N’upgrader qu’après validation de compatibilité du toolchain; exécuter npm ci, npm audit, typecheck, tests et synthèse de validation. Retirer l’exception dès que ce chemin/advisory a disparu; avant expiration, retirer l’exception ou documenter les preuves et faire approuver une nouvelle échéance."
     },
     {
