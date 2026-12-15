@@ -123,6 +123,18 @@ Pour un incident impliquant un secret, révoquer le secret et en faire une rotat
 
 Voir [`amplify/functions/sync-youtube/README.md`](amplify/functions/sync-youtube/README.md) pour le détail de la Lambda.
 
+## Releases
+
+Les versions suivent le [versionnage sémantique](https://semver.org/lang/fr/) et sont publiées par un tag `v*` :
+
+```bash
+git switch main && git pull
+git tag vX.Y.Z
+git push origin vX.Y.Z
+```
+
+Le workflow `.github/workflows/release.yml` crée la release GitHub avec les notes générées depuis les PR. Il ne recrée pas une release existante. Le [CHANGELOG.md](CHANGELOG.md) résume les versions ; le détail reste dans les [releases GitHub](https://github.com/DavidKRK/davidkrk-automation-backend/releases).
+
 ## Sécurité
 
 Voir [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) pour plus d'informations.
