@@ -35,6 +35,13 @@ let hasFailure = false;
 console.log("Suivi hebdomadaire amont:");
 
 for (const exception of exceptions) {
+  const daysLeft = Math.floor((Date.parse(exception.expiresOn) - Date.parse(today)) / 86_400_000);
+  if (daysLeft >= 0 && daysLeft <= 60) {
+    console.warn(
+      `[${exception.id}] Dérogation expire dans ${daysLeft} jours (${exception.expiresOn}): réévaluez-la dans ${exception.issue}.`
+    );
+  }
+
   const installed = lock.packages?.[`node_modules/${exception.upstreamPackage}`]?.version;
   if (!installed) {
     console.error(
@@ -77,13 +84,6 @@ for (const exception of exceptions) {
       `[${exception.id}] Dérogation expirée: retirez l'exception ou prolongez-la avec justification.`
     );
     hasFailure = true;
-  }
-
-  const daysLeft = Math.floor((Date.parse(exception.expiresOn) - Date.parse(today)) / 86_400_000);
-  if (daysLeft >= 0 && daysLeft <= 60) {
-    console.warn(
-      `[${exception.id}] Dérogation expire dans ${daysLeft} jours (${exception.expiresOn}): réévaluez-la dans ${exception.issue}.`
-    );
   }
 
   if (!stillPresent) {
