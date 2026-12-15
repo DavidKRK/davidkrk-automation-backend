@@ -1,0 +1,1155 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "@ardatan/relay-compiler": {
+      "name": "@ardatan/relay-compiler",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "glob"
+      ],
+      "effects": [
+        "@graphql-tools/relay-operation-optimizer"
+      ],
+      "range": "12.0.0",
+      "nodes": [
+        "node_modules/@ardatan/relay-compiler"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/ai-constructs": {
+      "name": "@aws-amplify/ai-constructs",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/graphql-conversation-transformer"
+      ],
+      "range": "<=0.0.0-test-20260526153030 || >=0.3.0",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/ai-constructs",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/ai-constructs"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/appsync-modelgen-plugin": {
+      "name": "@aws-amplify/appsync-modelgen-plugin",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/visitor-plugin-common",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@aws-amplify/form-generator",
+        "@aws-amplify/graphql-generator"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/appsync-modelgen-plugin"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/auth-construct": {
+      "name": "@aws-amplify/auth-construct",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/platform-core"
+      ],
+      "effects": [
+        "@aws-amplify/backend-auth"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/auth-construct"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend": {
+      "name": "@aws-amplify/backend",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/backend-auth",
+        "@aws-amplify/backend-data",
+        "@aws-amplify/backend-function",
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/backend-secret",
+        "@aws-amplify/backend-storage",
+        "@aws-amplify/client-config",
+        "@aws-amplify/platform-core"
+      ],
+      "effects": [],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-auth": {
+      "name": "@aws-amplify/backend-auth",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/auth-construct",
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage"
+      ],
+      "effects": [
+        "@aws-amplify/backend"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-auth"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-cli": {
+      "name": "@aws-amplify/backend-cli",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/backend-deployer",
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-secret",
+        "@aws-amplify/cli-core",
+        "@aws-amplify/client-config",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/form-generator",
+        "@aws-amplify/hosting",
+        "@aws-amplify/model-generator",
+        "@aws-amplify/platform-core",
+        "@aws-amplify/sandbox",
+        "@aws-amplify/schema-generator",
+        "@aws-blocks/hosting",
+        "zod"
+      ],
+      "effects": [],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-cli"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-data": {
+      "name": "@aws-amplify/backend-data",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-generator"
+      ],
+      "effects": [
+        "@aws-amplify/backend"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-data"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-deployer": {
+      "name": "@aws-amplify/backend-deployer",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/platform-core",
+        "minimatch"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/sandbox"
+      ],
+      "range": "<=0.0.0-test-20260601122829 || >=0.3.1",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-deployer"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-function": {
+      "name": "@aws-amplify/backend-function",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage"
+      ],
+      "effects": [
+        "@aws-amplify/backend"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-function"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-output-schemas": {
+      "name": "@aws-amplify/backend-output-schemas",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/ai-constructs",
+        "@aws-amplify/auth-construct",
+        "@aws-amplify/backend",
+        "@aws-amplify/backend-auth",
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/backend-data",
+        "@aws-amplify/backend-function",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/backend-storage",
+        "@aws-amplify/client-config",
+        "@aws-amplify/data-construct",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/hosting",
+        "@aws-amplify/model-generator"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-output-schemas",
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/backend-output-schemas",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/backend-output-schemas"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-output-storage": {
+      "name": "@aws-amplify/backend-output-storage",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/platform-core"
+      ],
+      "effects": [
+        "@aws-amplify/auth-construct",
+        "@aws-amplify/backend",
+        "@aws-amplify/backend-auth",
+        "@aws-amplify/backend-data",
+        "@aws-amplify/backend-function",
+        "@aws-amplify/backend-storage",
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/hosting"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-output-storage",
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/backend-output-storage",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/backend-output-storage"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-secret": {
+      "name": "@aws-amplify/backend-secret",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/platform-core"
+      ],
+      "effects": [
+        "@aws-amplify/backend",
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/sandbox"
+      ],
+      "range": "<=0.0.0-test-20250416182614 || >=0.3.1",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-secret"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/backend-storage": {
+      "name": "@aws-amplify/backend-storage",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage"
+      ],
+      "effects": [
+        "@aws-amplify/backend"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-storage"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/cli-core": {
+      "name": "@aws-amplify/cli-core",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/platform-core",
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/sandbox"
+      ],
+      "range": "<=0.0.0-test-20260526153030 || >=0.4.1-beta.0",
+      "nodes": [
+        "node_modules/@aws-amplify/cli-core"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/client-config": {
+      "name": "@aws-amplify/client-config",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/model-generator",
+        "@aws-amplify/platform-core",
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/backend",
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/sandbox"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/client-config"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/data-construct": {
+      "name": "@aws-amplify/data-construct",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/ai-constructs",
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/graphql-conversation-transformer",
+        "@aws-amplify/graphql-transformer",
+        "@aws-amplify/platform-core",
+        "@aws-amplify/plugin-types",
+        "@opentelemetry/resources",
+        "@opentelemetry/sdk-trace-base",
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/backend-data"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/deployed-backend-client": {
+      "name": "@aws-amplify/deployed-backend-client",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/platform-core",
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/client-config",
+        "@aws-amplify/model-generator",
+        "@aws-amplify/sandbox"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/deployed-backend-client"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/form-generator": {
+      "name": "@aws-amplify/form-generator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/appsync-modelgen-plugin"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli"
+      ],
+      "range": "<=0.0.0-test-20260526153030 || >=0.1.1-alpha.0",
+      "nodes": [
+        "node_modules/@aws-amplify/form-generator"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/graphql-api-construct": {
+      "name": "@aws-amplify/graphql-api-construct",
+      "severity": "high",
+      "isDirect": true,
+      "via": [
+        "@aws-amplify/ai-constructs",
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/graphql-conversation-transformer",
+        "@aws-amplify/graphql-transformer",
+        "@aws-amplify/platform-core",
+        "@aws-amplify/plugin-types",
+        "@opentelemetry/resources",
+        "@opentelemetry/sdk-trace-base",
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/graphql-api-construct"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/graphql-conversation-transformer": {
+      "name": "@aws-amplify/graphql-conversation-transformer",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/ai-constructs"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/graphql-transformer"
+      ],
+      "range": "<=0.1.1-raven.11 || 0.2.1-ai.0 - 0.2.1-async-lambda.0 || 0.3.1-ai-streaming.0 - 0.3.1-ai-streaming.7 || 0.5.0-ai-streaming.0 || >=0.5.1-ai-next.0",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/graphql-conversation-transformer",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/graphql-conversation-transformer"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/graphql-generator": {
+      "name": "@aws-amplify/graphql-generator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/appsync-modelgen-plugin",
+        "@aws-amplify/graphql-types-generator",
+        "@graphql-codegen/core",
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/schema",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@aws-amplify/backend-data",
+        "@aws-amplify/model-generator"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/graphql-generator"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/graphql-transformer": {
+      "name": "@aws-amplify/graphql-transformer",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/graphql-conversation-transformer"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct"
+      ],
+      "range": "1.6.6-api-stable-tag-1.0 - 1.6.6-test-stable-tag-release.0 || 2.1.1-ai.0 - 2.1.1-async-lambda.0 || 2.1.4-ai-streaming.0 - 2.1.4-gen2-migration-1015.0 || 2.1.5-ai-streaming.0 || >=2.1.6-ai-next.0",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/graphql-transformer",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/graphql-transformer"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/graphql-types-generator": {
+      "name": "@aws-amplify/graphql-types-generator",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "rimraf"
+      ],
+      "effects": [
+        "@aws-amplify/graphql-generator",
+        "@aws-amplify/model-generator"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/graphql-types-generator"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/hosting": {
+      "name": "@aws-amplify/hosting",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/platform-core",
+        "@aws-blocks/hosting",
+        "@aws-blocks/pipeline"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/hosting"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/model-generator": {
+      "name": "@aws-amplify/model-generator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/graphql-generator",
+        "@aws-amplify/graphql-types-generator",
+        "@aws-amplify/platform-core"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/client-config"
+      ],
+      "range": "<=0.0.0-test-20260526153030 || >=0.1.1-alpha.0",
+      "nodes": [
+        "node_modules/@aws-amplify/model-generator"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/platform-core": {
+      "name": "@aws-amplify/platform-core",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/auth-construct",
+        "@aws-amplify/backend",
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/backend-deployer",
+        "@aws-amplify/backend-output-storage",
+        "@aws-amplify/backend-secret",
+        "@aws-amplify/cli-core",
+        "@aws-amplify/client-config",
+        "@aws-amplify/data-construct",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/hosting",
+        "@aws-amplify/model-generator",
+        "@aws-amplify/sandbox",
+        "@aws-amplify/schema-generator"
+      ],
+      "range": "<=0.0.0-test-20260601122829 || >=0.2.1",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/platform-core",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/platform-core",
+        "node_modules/@aws-amplify/platform-core"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/plugin-types": {
+      "name": "@aws-amplify/plugin-types",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@aws-cdk/toolkit-lib"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct"
+      ],
+      "range": "<=0.0.0-test-20260526153030 || 1.9.0 - 1.12.1",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/plugin-types",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/plugin-types"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/sandbox": {
+      "name": "@aws-amplify/sandbox",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/backend-deployer",
+        "@aws-amplify/backend-secret",
+        "@aws-amplify/cli-core",
+        "@aws-amplify/client-config",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/platform-core",
+        "glob"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/sandbox"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-amplify/schema-generator": {
+      "name": "@aws-amplify/schema-generator",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-amplify/platform-core"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-amplify/schema-generator"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-blocks/hosting": {
+      "name": "@aws-blocks/hosting",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "zod"
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/hosting",
+        "@aws-blocks/pipeline"
+      ],
+      "range": "*",
+      "nodes": [
+        "node_modules/@aws-blocks/hosting",
+        "node_modules/@aws-blocks/pipeline/node_modules/@aws-blocks/hosting"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-blocks/pipeline": {
+      "name": "@aws-blocks/pipeline",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@aws-blocks/hosting"
+      ],
+      "effects": [
+        "@aws-amplify/hosting"
+      ],
+      "range": "<=0.0.0-canary.esql-canary.f7f39ac.1790989127 || >=0.2.0",
+      "nodes": [
+        "node_modules/@aws-blocks/pipeline"
+      ],
+      "fixAvailable": false
+    },
+    "@aws-cdk/toolkit-lib": {
+      "name": "@aws-cdk/toolkit-lib",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "archiver"
+      ],
+      "effects": [
+        "@aws-amplify/plugin-types"
+      ],
+      "range": "<=1.29.1",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-cdk/toolkit-lib",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-cdk/toolkit-lib"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-codegen/core": {
+      "name": "@graphql-codegen/core",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/schema",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@aws-amplify/graphql-generator"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 6.2.1",
+      "nodes": [
+        "node_modules/@graphql-codegen/core"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-codegen/plugin-helpers": {
+      "name": "@graphql-codegen/plugin-helpers",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@aws-amplify/appsync-modelgen-plugin",
+        "@aws-amplify/graphql-generator",
+        "@graphql-codegen/core",
+        "@graphql-codegen/visitor-plugin-common"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 7.4.1",
+      "nodes": [
+        "node_modules/@graphql-codegen/plugin-helpers",
+        "node_modules/@graphql-codegen/typescript/node_modules/@graphql-codegen/plugin-helpers",
+        "node_modules/@graphql-codegen/visitor-plugin-common/node_modules/@graphql-codegen/plugin-helpers"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-codegen/visitor-plugin-common": {
+      "name": "@graphql-codegen/visitor-plugin-common",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-tools/relay-operation-optimizer",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@aws-amplify/appsync-modelgen-plugin"
+      ],
+      "range": "1.13.6-alpha-01e83c2c.25 - 1.13.6-alpha-e05b7bda.36 || 1.14.1-alpha-02e7bdc6.12 - 7.2.9-alpha-20261008113150-6f952a000a92677bc734a0094218c0a510ecc3ce || 7.3.0-alpha-20260930101424-b690e1a9bbb7bc65f39b67112cbeca529460e183 - 7.3.0-alpha-20261012105234-33471d80f2bfd12d5b21cec6ef384bdfd57907b1",
+      "nodes": [
+        "node_modules/@graphql-codegen/typescript/node_modules/@graphql-codegen/visitor-plugin-common",
+        "node_modules/@graphql-codegen/visitor-plugin-common"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-tools/merge": {
+      "name": "@graphql-tools/merge",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-tools/schema"
+      ],
+      "range": "<=9.2.3-alpha-20260811213401-1eff5799faeb287f78dcafd6415e2afe144cee07",
+      "nodes": [
+        "node_modules/@graphql-tools/merge"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-tools/relay-operation-optimizer": {
+      "name": "@graphql-tools/relay-operation-optimizer",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@ardatan/relay-compiler",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@graphql-codegen/visitor-plugin-common"
+      ],
+      "range": "<=7.1.9-alpha-20260811213401-1eff5799faeb287f78dcafd6415e2afe144cee07",
+      "nodes": [
+        "node_modules/@graphql-tools/relay-operation-optimizer"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-tools/schema": {
+      "name": "@graphql-tools/schema",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "@graphql-tools/merge",
+        "@graphql-tools/utils"
+      ],
+      "effects": [
+        "@aws-amplify/graphql-generator",
+        "@graphql-codegen/core"
+      ],
+      "range": "<=10.1.0-alpha-20260811213401-1eff5799faeb287f78dcafd6415e2afe144cee07",
+      "nodes": [
+        "node_modules/@graphql-tools/schema"
+      ],
+      "fixAvailable": false
+    },
+    "@graphql-tools/utils": {
+      "name": "@graphql-tools/utils",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1241230,
+          "name": "@graphql-tools/utils",
+          "dependency": "@graphql-tools/utils",
+          "title": "GraphQL Tools has prototype pollution in well-established utility function `mergeDeep`",
+          "url": "https://github.com/advisories/GHSA-7mx3-vvmw-hjmv",
+          "severity": "high",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=12.0.0"
+        },
+        {
+          "source": 1242879,
+          "name": "@graphql-tools/utils",
+          "dependency": "@graphql-tools/utils",
+          "title": "GraphQL Tools: Prototype pollution in mergeIncrementalResult via non-primitive path segments",
+          "url": "https://github.com/advisories/GHSA-c4qx-w738-7hr3",
+          "severity": "high",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=10.10.1 <=12.0.1"
+        }
+      ],
+      "effects": [
+        "@aws-amplify/appsync-modelgen-plugin",
+        "@aws-amplify/graphql-generator",
+        "@graphql-codegen/core",
+        "@graphql-codegen/plugin-helpers",
+        "@graphql-codegen/visitor-plugin-common",
+        "@graphql-tools/merge",
+        "@graphql-tools/relay-operation-optimizer",
+        "@graphql-tools/schema"
+      ],
+      "range": "<=12.0.1",
+      "nodes": [
+        "node_modules/@aws-amplify/graphql-generator/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-codegen/core/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-codegen/plugin-helpers/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-codegen/typescript/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-codegen/visitor-plugin-common/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-tools/merge/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-tools/relay-operation-optimizer/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-tools/schema/node_modules/@graphql-tools/utils",
+        "node_modules/@graphql-tools/utils"
+      ],
+      "fixAvailable": false
+    },
+    "@opentelemetry/core": {
+      "name": "@opentelemetry/core",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1153174,
+          "name": "@opentelemetry/core",
+          "dependency": "@opentelemetry/core",
+          "title": "OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation",
+          "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 5.3,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "range": "<2.8.0"
+        }
+      ],
+      "effects": [
+        "@opentelemetry/resources",
+        "@opentelemetry/sdk-trace-base"
+      ],
+      "range": "<2.8.0",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@opentelemetry/resources/node_modules/@opentelemetry/core",
+        "node_modules/@aws-amplify/data-construct/node_modules/@opentelemetry/sdk-trace-base/node_modules/@opentelemetry/core",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@opentelemetry/resources/node_modules/@opentelemetry/core",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@opentelemetry/sdk-trace-base/node_modules/@opentelemetry/core"
+      ],
+      "fixAvailable": false
+    },
+    "@opentelemetry/resources": {
+      "name": "@opentelemetry/resources",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@opentelemetry/core"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct",
+        "@opentelemetry/sdk-trace-base"
+      ],
+      "range": "0.8.0 - 2.7.1",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@opentelemetry/resources",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@opentelemetry/resources"
+      ],
+      "fixAvailable": false
+    },
+    "@opentelemetry/sdk-trace-base": {
+      "name": "@opentelemetry/sdk-trace-base",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "@opentelemetry/core",
+        "@opentelemetry/resources"
+      ],
+      "effects": [
+        "@aws-amplify/data-construct",
+        "@aws-amplify/graphql-api-construct"
+      ],
+      "range": "<=2.7.1",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@opentelemetry/sdk-trace-base",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@opentelemetry/sdk-trace-base"
+      ],
+      "fixAvailable": false
+    },
+    "archiver": {
+      "name": "archiver",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "archiver-utils",
+        "zip-stream"
+      ],
+      "effects": [
+        "@aws-cdk/toolkit-lib"
+      ],
+      "range": "7.0.0 - 7.0.1",
+      "nodes": [
+        "node_modules/archiver"
+      ],
+      "fixAvailable": false
+    },
+    "archiver-utils": {
+      "name": "archiver-utils",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "glob"
+      ],
+      "effects": [
+        "archiver",
+        "zip-stream"
+      ],
+      "range": ">=5.0.1",
+      "nodes": [
+        "node_modules/archiver-utils"
+      ],
+      "fixAvailable": false
+    },
+    "glob": {
+      "name": "glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1250742,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+          "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-400"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=9.0.0 <13.0.7"
+        },
+        {
+          "source": 1251594,
+          "name": "glob",
+          "dependency": "glob",
+          "title": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+          "url": "https://github.com/advisories/GHSA-c6wh-w8c3-cv3g",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-20",
+            "CWE-693"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<=14.0.5"
+        },
+        "minimatch"
+      ],
+      "effects": [
+        "@ardatan/relay-compiler",
+        "@aws-amplify/sandbox",
+        "archiver-utils",
+        "rimraf"
+      ],
+      "range": "<=14.0.5",
+      "nodes": [
+        "node_modules/@ardatan/relay-compiler/node_modules/glob",
+        "node_modules/@aws-amplify/sandbox/node_modules/glob",
+        "node_modules/glob",
+        "node_modules/rimraf/node_modules/glob"
+      ],
+      "fixAvailable": false
+    },
+    "minimatch": {
+      "name": "minimatch",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1244623,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch has potential denial of service via globparts amplification",
+          "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-405"
+          ],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": ">=7.0.0 <11.0.1"
+        },
+        {
+          "source": 1251034,
+          "name": "minimatch",
+          "dependency": "minimatch",
+          "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+          "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+          "severity": "moderate",
+          "cwe": [
+            "CWE-116"
+          ],
+          "cvss": {
+            "score": 5.4,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "range": ">=7.4.0 <=11.0.7"
+        }
+      ],
+      "effects": [
+        "@aws-amplify/backend-deployer",
+        "glob"
+      ],
+      "range": "7.0.0 - 11.0.7",
+      "nodes": [
+        "node_modules/@aws-amplify/backend-deployer/node_modules/minimatch",
+        "node_modules/@aws-amplify/sandbox/node_modules/minimatch",
+        "node_modules/minimatch"
+      ],
+      "fixAvailable": false
+    },
+    "rimraf": {
+      "name": "rimraf",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "glob"
+      ],
+      "effects": [
+        "@aws-amplify/graphql-types-generator"
+      ],
+      "range": "2.3.0 - 3.0.2 || 4.2.0 - 6.1.3",
+      "nodes": [
+        "node_modules/rimraf"
+      ],
+      "fixAvailable": false
+    },
+    "zip-stream": {
+      "name": "zip-stream",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        "archiver-utils"
+      ],
+      "effects": [
+        "archiver"
+      ],
+      "range": "6.0.0 - 6.0.1",
+      "nodes": [
+        "node_modules/zip-stream"
+      ],
+      "fixAvailable": false
+    },
+    "zod": {
+      "name": "zod",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 1243066,
+          "name": "zod",
+          "dependency": "zod",
+          "title": "Zod can exhaust memory while validating oversized constrained collections",
+          "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+          "severity": "high",
+          "cwe": [
+            "CWE-770"
+          ],
+          "cvss": {
+            "score": 7.5,
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "range": "<4.6.6"
+        }
+      ],
+      "effects": [
+        "@aws-amplify/backend-cli",
+        "@aws-amplify/backend-output-schemas",
+        "@aws-amplify/cli-core",
+        "@aws-amplify/client-config",
+        "@aws-amplify/data-construct",
+        "@aws-amplify/deployed-backend-client",
+        "@aws-amplify/graphql-api-construct",
+        "@aws-amplify/platform-core",
+        "@aws-blocks/hosting"
+      ],
+      "range": "<4.6.6",
+      "nodes": [
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/backend-output-schemas/node_modules/zod",
+        "node_modules/@aws-amplify/data-construct/node_modules/@aws-amplify/platform-core/node_modules/zod",
+        "node_modules/@aws-amplify/data-construct/node_modules/zod",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/backend-output-schemas/node_modules/zod",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/@aws-amplify/platform-core/node_modules/zod",
+        "node_modules/@aws-amplify/graphql-api-construct/node_modules/zod",
+        "node_modules/zod"
+      ],
+      "fixAvailable": false
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 13,
+      "high": 37,
+      "critical": 0,
+      "total": 50
+    },
+    "dependencies": {
+      "prod": 1165,
+      "dev": 365,
+      "optional": 97,
+      "peer": 42,
+      "peerOptional": 0,
+      "total": 1534
+    }
+  }
+}
