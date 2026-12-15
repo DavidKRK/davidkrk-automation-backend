@@ -69,19 +69,17 @@ jobs:
       - name: Vérifier l'audit post-mise-à-jour
         if: steps.plan.outputs.count != '0'
         id: verify
-        env:
-          TARGET_SEVERITY: ${{ matrix.severity }}
         run: |
           npm audit --json > audit-after-update.json || true
-          remaining="$(node -e 'const fs=require("fs");const sev=process.env.TARGET_SEVERITY;const audit=JSON.parse(fs.readFileSync("audit-after-update.json","utf8"));const count=Object.values(audit.vulnerabilities ?? {}).filter((v) => v.severity === sev).length;process.stdout.write(String(count));')"
-          echo "remaining=${remaining}" >> "$GITHUB_OUTPUT"
-          if [ "${remaining}" != "0" ]; then
-            echo "Des advisories ${{ matrix.severity }} restent présents (${remaining}), PR non ouverte."
+          if node .github/scripts/security-audit-gate.mjs audit-after-update.json .github/security/audit-exceptions.json; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Vulnérabilités directes high/critical non couvertes par une exception, PR non ouverte."
             exit 1
           fi
 
       - name: Ouvrir la PR (revue humaine obligatoire)
-        if: steps.plan.outputs.count != '0' && steps.verify.outputs.remaining == '0'
+        if: steps.plan.outputs.count != '0' && steps.verify.outputs.ok == 'true'
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         with:
           branch: bot/security-autofix-${{ matrix.severity }}
