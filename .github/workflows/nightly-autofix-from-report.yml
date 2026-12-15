@@ -87,6 +87,7 @@ jobs:
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1
         with:
           branch: bot/security-autofix-${{ matrix.severity }}
+          add-paths: package-lock.json
           commit-message: "fix(security): correctifs npm audit ${{ matrix.severity }}"
           title: "fix(security): correctifs npm audit ${{ matrix.severity }}"
           body: |
