@@ -79,6 +79,13 @@ for (const exception of exceptions) {
     hasFailure = true;
   }
 
+  const daysLeft = Math.floor((Date.parse(exception.expiresOn) - Date.parse(today)) / 86_400_000);
+  if (daysLeft >= 0 && daysLeft <= 60) {
+    console.warn(
+      `[${exception.id}] Dérogation expire dans ${daysLeft} jours (${exception.expiresOn}): réévaluez-la dans ${exception.issue}.`
+    );
+  }
+
   if (!stillPresent) {
     console.error(
       `[${exception.id}] La vulnérabilité ciblée n'apparaît plus: supprimez l'exception temporaire, retirez l'ignore Dependabot et clôturez ${exception.issue}.`
