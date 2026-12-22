@@ -1,4 +1,5 @@
 import { defineBackend } from '@aws-amplify/backend';
+import { aws_logs as logs, RemovalPolicy } from 'aws-cdk-lib';
 import { auth } from './auth/resource';
 import { data } from './data/resource';
 import { storage } from './storage/resource';
@@ -118,3 +119,12 @@ backend.postLiveMaintenance.addEnvironment(
   "CONTENT_POST_TABLE_NAME",
   contentPostTable.tableName
 );
+
+// ── Rétention des logs CloudWatch (14 jours) ─────────────────────────────────
+// Limite la rétention des logs de sync-youtube pour optimiser les coûts CloudWatch
+const syncYoutubeStack = backend.syncYoutube.resources.lambda.stack;
+new logs.LogGroup(syncYoutubeStack, "SyncYoutubeLogGroup", {
+  logGroupName: `/aws/lambda/${lambdaFunction.functionName}`,
+  retention: logs.RetentionDays.TWO_WEEKS,
+  removalPolicy: RemovalPolicy.DESTROY,
+});
