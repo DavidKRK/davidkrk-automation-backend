@@ -88,10 +88,12 @@ jobs:
             -e "(api[_-]?key|secret|password|token)\\s*[:=]" -i . > /tmp/patterns-secrets.txt || true
 
       - name: Génération du compte rendu
+        env:
+          REF_NAME: ${{ github.ref_name }}
         run: |
           TYPECHECK_EXIT="${{ steps.typecheck.outputs.exit_code || '0' }}" \
           AUDIT_EXIT="${{ steps.audit.outputs.exit_code || '0' }}" \
-          node .github/scripts/nightly-analysis-report.mjs /tmp/report.md "${{ github.ref_name }}"
+          node .github/scripts/nightly-analysis-report.mjs /tmp/report.md "$REF_NAME"
 
       - name: Créer ou mettre à jour l'issue avec le rapport
         uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa
