@@ -21,9 +21,19 @@ const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const STREAM_SESSION_STATUS_INDEX = "byStatus";
 
 /**
- * ContentPost is publicly readable, so only success flags and https live URLs
- * are kept. Webhook messages may echo ingest endpoints or keys.
+ * ContentPost is publicly readable, so only success flags and plain https live URLs
+ * are kept. Webhook messages may echo ingest endpoints or keys, and URLs with
+ * credentials or query strings may carry secrets.
  */
+function isPublicHttpsUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
 export function toPublicRawJson(resultsJson: string | undefined): string {
   if (!resultsJson) return "{}";
   let parsed: unknown;
@@ -40,7 +50,7 @@ export function toPublicRawJson(resultsJson: string | undefined): string {
     const { success, liveUrl } = value as { success?: unknown; liveUrl?: unknown };
     const entry: { success?: boolean; liveUrl?: string } = {};
     if (typeof success === "boolean") entry.success = success;
-    if (typeof liveUrl === "string" && liveUrl.startsWith("https://")) entry.liveUrl = liveUrl;
+    if (typeof liveUrl === "string" && isPublicHttpsUrl(liveUrl)) entry.liveUrl = liveUrl;
     publicResults[destinationId] = entry;
   }
   return JSON.stringify(publicResults);
