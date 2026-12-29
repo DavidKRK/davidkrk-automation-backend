@@ -25,6 +25,20 @@ test("toPublicRawJson keeps plain https live URLs only", () => {
   });
 });
 
+test("toPublicRawJson drops URLs carrying query or fragment secrets", () => {
+  const raw = JSON.stringify({
+    custom: { success: true, liveUrl: "https://host.example/live?stream_key=abc" },
+    fragment: { success: true, liveUrl: "https://host.example/live#token=abc" },
+    ytExtra: { success: true, liveUrl: "https://youtube.com/watch?v=abc&token=xyz" },
+  });
+
+  expect(JSON.parse(toPublicRawJson(raw))).toEqual({
+    custom: { success: true },
+    fragment: { success: true },
+    ytExtra: { success: true },
+  });
+});
+
 test("toPublicRawJson returns an empty object for missing or invalid input", () => {
   expect(toPublicRawJson(undefined)).toBe("{}");
   expect(toPublicRawJson("not json")).toBe("{}");

@@ -20,15 +20,22 @@ interface StreamSessionRecord {
 const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const STREAM_SESSION_STATUS_INDEX = "byStatus";
 
+const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"]);
+
 /**
  * ContentPost is publicly readable, so only success flags and plain https live URLs
  * are kept. Webhook messages may echo ingest endpoints or keys, and URLs with
- * credentials or query strings may carry secrets.
+ * credentials, fragments or query strings may carry secrets. The only query
+ * parameter allowed is the YouTube video id (`v`) on YouTube hosts.
  */
 function isPublicHttpsUrl(value: string): boolean {
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
+    if (url.protocol !== "https:" || url.username || url.password || url.hash) return false;
+    const hasQuery = [...url.searchParams.keys()].length > 0;
+    if (!hasQuery) return true;
+    const onYoutube = YOUTUBE_HOSTS.has(url.hostname);
+    return onYoutube && [...url.searchParams.keys()].every((key) => key === "v");
   } catch {
     return false;
   }
