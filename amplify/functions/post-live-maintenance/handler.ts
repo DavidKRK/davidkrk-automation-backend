@@ -20,25 +20,15 @@ interface StreamSessionRecord {
 const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const STREAM_SESSION_STATUS_INDEX = "byStatus";
 
-const YOUTUBE_HOSTS = new Set(["youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"]);
-
 /**
- * ContentPost is publicly readable, so only success flags and plain https live URLs
- * are kept. Webhook messages may echo ingest endpoints or keys, and URLs with
- * credentials, fragments or query strings may carry secrets. The only query
- * parameter allowed is the YouTube video id (`v`) on YouTube hosts.
+ * ContentPost is publicly readable, so only success flags and known YouTube
+ * video URL formats are kept. Webhook messages and other URLs may carry secrets.
  */
 function isPublicHttpsUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password || url.hash) return false;
-    const hasQuery = [...url.searchParams.keys()].length > 0;
-    if (!hasQuery) return true;
-    const onYoutube = YOUTUBE_HOSTS.has(url.hostname);
-    return onYoutube && [...url.searchParams.keys()].every((key) => key === "v");
-  } catch {
-    return false;
-  }
+  const match = value.match(
+    /^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?v=|(?:live|shorts)\/)|youtu\.be\/)[A-Za-z0-9_-]{11}/
+  );
+  return match?.[0] === value;
 }
 
 export function toPublicRawJson(resultsJson: string | undefined): string {
