@@ -19,6 +19,9 @@ export const syncYoutube = defineFunction({
   entry: "./handler.ts",
   schedule: "every 1h",
   timeoutSeconds: 60,
+  logging: {
+    retention: "2 weeks",
+  },
   environment: {
     YOUTUBE_API_KEY: secret("YOUTUBE_API_KEY"),
     YOUTUBE_CHANNEL_ID: secret("YOUTUBE_CHANNEL_ID"),
