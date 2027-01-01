@@ -3,7 +3,7 @@ name: Nightly AutoFix (sécurité d'abord, puis dépendances)
 on:
   workflow_dispatch:
   schedule:
-    # Chaque dimanche à 02:45 UTC (après l'analyse de 02:00 et l'audit LLM de 02:15)
+    # Chaque dimanche à 02:45 UTC (après l'analyse de 02:00)
     - cron: "45 2 * * 0"
 
 permissions:
@@ -360,6 +360,6 @@ jobs:
               body: [
                 "ℹ️ Autofix terminé : aucune mise à jour de dépendance applicable automatiquement.",
                 "",
-                "L'issue reste ouverte : les constats du rapport (sécurité, audit LLM) doivent être traités ou clos par un humain."
+                "L'issue reste ouverte : les constats du rapport (sécurité) doivent être traités ou clos par un humain."
               ].join("\n")
             });
