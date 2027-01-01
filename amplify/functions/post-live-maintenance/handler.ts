@@ -20,6 +20,39 @@ interface StreamSessionRecord {
 const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const STREAM_SESSION_STATUS_INDEX = "byStatus";
 
+/**
+ * ContentPost is publicly readable, so only success flags and known YouTube
+ * video URL formats are kept. Webhook messages and other URLs may carry secrets.
+ */
+function isPublicHttpsUrl(value: string): boolean {
+  const match = value.match(
+    /^https:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?v=|(?:live|shorts)\/)|youtu\.be\/)[A-Za-z0-9_-]{11}/
+  );
+  return match?.[0] === value;
+}
+
+export function toPublicRawJson(resultsJson: string | undefined): string {
+  if (!resultsJson) return "{}";
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(resultsJson);
+  } catch {
+    return "{}";
+  }
+  if (!parsed || typeof parsed !== "object") return "{}";
+
+  const publicResults: Record<string, { success?: boolean; liveUrl?: string }> = {};
+  for (const [destinationId, value] of Object.entries(parsed as Record<string, unknown>)) {
+    if (!value || typeof value !== "object") continue;
+    const { success, liveUrl } = value as { success?: unknown; liveUrl?: unknown };
+    const entry: { success?: boolean; liveUrl?: string } = {};
+    if (typeof success === "boolean") entry.success = success;
+    if (typeof liveUrl === "string" && isPublicHttpsUrl(liveUrl)) entry.liveUrl = liveUrl;
+    publicResults[destinationId] = entry;
+  }
+  return JSON.stringify(publicResults);
+}
+
 async function listEndedSessions(tableName: string): Promise<StreamSessionRecord[]> {
   const items: StreamSessionRecord[] = [];
   let exclusiveStartKey: Record<string, unknown> | undefined;
@@ -65,7 +98,7 @@ async function publishArchivePost(
         publishedAt,
         description: streamSession.description ?? "Livestream completed",
         status: "published",
-        rawJson: streamSession.resultsJson ?? "{}",
+        rawJson: toPublicRawJson(streamSession.resultsJson),
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
         __typename: "ContentPost",
